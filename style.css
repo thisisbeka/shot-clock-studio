@@ -1,0 +1,68 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font: 16px/1.4 system-ui,sans-serif; background: #101113; color: #f6f4f2 }
+body { max-width: 1090px; padding: 0 24px; margin: auto }
+header,.line,.controls,label,#presets { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+header { padding: 26px 0 }
+h1 { font-size: 21px; font-style: italic; letter-spacing: -.06em; margin: 0 }
+h1 span { display: inline-block; transform: skew(-18deg); width: 9px; height: 20px; vertical-align: -2px; background: #ff7752; box-shadow: 12px 0 #ff7752; margin: 0 17px 0 4px }
+em { font-weight: 400 }
+button,input { font: 600 14px/1.4 system-ui; background: #2d2e33; color: inherit; border: 1px solid #ffffff10; border-radius: 12px; padding: 12px 15px }
+button { cursor: pointer }
+button:hover:enabled { border-color: currentColor }
+button:disabled,fieldset:disabled { opacity: .5; cursor: default }
+main { display: grid; grid-template-columns: 1.55fr minmax(345px,1fr); gap: 20px }
+section { background: #1b1c20; border: 1px solid #ffffff12; border-radius: 26px; padding: clamp(20px,3vw,34px); min-width: 0 }
+#display { --accent: #ff805a; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; position: relative; overflow: hidden }
+#display[data-stage=rest] { --accent: #75ccff }
+#display[data-stage=done] { --accent: #c5fc70 }
+#status { color: var(--accent) }
+#status::before { content: ''; display: inline-block; background: currentColor; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px }
+#round,#status { font-size: 15px; font-weight: 600 }
+#dial { width: min(100%,390px); aspect-ratio: 1; display: grid; place-items: center; margin: 8px auto; container-type: inline-size }
+#dial svg,.time { grid-area: 1/1; width: 100%; text-align: center; min-width: 0 }
+#dial svg { transform: rotate(-90deg); fill: none; stroke: #343337; stroke-width: 7 }
+#arc { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100 }
+#ticks { stroke: #56565b; stroke-dasharray: .2 1.8; stroke-width: 3 }
+.time h2 { font-size: 5.8cqw; margin: 0; color: var(--accent) }
+output { font: bold 25cqw/1.2 Arial,sans-serif; letter-spacing: -.07em; padding-right: .07em }
+.time p { margin: 0; font-size: 4.4cqw; color: #bebec4 }
+.controls { justify-content: center; padding-bottom: 6px }
+.controls button { font-size: 24px; width: 54px; height: 54px; padding: 0; border-radius: 17px }
+.controls #play { background: var(--accent); color: #151515; font-size: 18px; width: min(50%,200px) }
+#progress { background: #333439; height: 6px; position: absolute; inset: auto 0 0 }
+#progress div { height: 100%; background: var(--accent) }
+#setup h2 { font-size: 25px; line-height: 1.3; letter-spacing: -.04em; margin: 0 0 22px }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+#presets { margin-bottom: 16px; flex-wrap: wrap }
+#presets button { flex: 1; padding: 9px 10px; border-radius: 20px }
+#presets button[aria-pressed=true] { color: #ff906e; background: #3d2925 }
+label { padding: 10px 0; font-weight: 500 }
+small,.hint,footer { color: #b3b3b8; font-weight: 400 }
+input { margin-left: auto; width: 100px; font-size: 18px; text-align: center; padding: 10px; background: #121315 }
+input:invalid,#error { color: #ff947d }
+#sum { border-top: 1px solid #fff2; margin-top: 18px; padding-top: 22px }
+strong { font-size: 22px }
+.hint,footer { font-size: 14px; line-height: 1.65; margin: 18px 0 0 }
+footer { text-align: center; margin-bottom: 24px }
+kbd { border: 1px solid #fff3; border-radius: 5px; padding: 1px 6px; margin-left: 8px }
+:fullscreen #setup, :fullscreen footer { display: none }
+:fullscreen main { display: block }
+:fullscreen #dial { width: min(100%, calc(100dvh - 300px)) }
+@media(max-width:800px) {
+  main { grid-template-columns: 1fr }
+  h1 { font-size: 17px }
+  header button { padding: 8px; font-size: 12px }
+  body { padding: 0 12px; max-width: 570px }
+  footer { display: none }
+  #setup { margin-bottom: 20px }
+  #presets button { padding: 8px 6px }
+}
+#skip svg { width: 24px; height: 24px; display: block; margin: auto; fill: currentColor }
+@media (max-height: 540px) and (orientation: landscape) {
+  :fullscreen header { position: absolute; top: 0; right: 15px; z-index: 1; padding: 12px 0 }
+  :fullscreen header h1 { display: none }
+  :fullscreen #display { padding: 16px; display: grid; grid-template-columns: 1fr 1fr; height: 100dvh; align-items: center; gap: 12px }
+  :fullscreen #display .line { align-self: end; justify-content: center }
+  :fullscreen #dial { grid-area: 1 / 1 / 3 / 2; width: min(100%, calc(100dvh - 40px)); margin: auto }
+  :fullscreen .controls { align-self: start }
+}

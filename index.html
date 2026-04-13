@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shot Clock Studio · Интервальный таймер</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="clock.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1><span></span>SHOT CLOCK <em>STUDIO</em></h1>
+  <button id="fullscreen">На весь экран ⛶</button>
+</header>
+<main>
+  <section id="display">
+    <div class="line">
+      <span id="status" role="status"></span>
+      <span id="round"></span>
+    </div>
+    <div id="dial">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <circle cx="120" cy="120" r="112"/>
+        <circle cx="120" cy="120" r="101" id="ticks" pathLength="120"/>
+        <circle cx="120" cy="120" r="112" id="arc" pathLength="100"/>
+      </svg>
+      <div class="time">
+        <h2 id="stage" aria-live="polite"></h2>
+        <output role="timer" id="countdown" aria-live="off"></output>
+        <p id="remaining"></p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="reset" title="В начало" aria-label="В начало">↻</button>
+      <button id="play">Старт</button>
+      <button id="skip" title="Следующий этап" aria-label="Следующий этап"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L15 12 5 19zM18 5H20V19H18z"/></svg></button>
+    </div>
+    <div id="progress"><div></div></div>
+  </section>
+  <section id="setup">
+    <h2>План тренировки</h2>
+    <fieldset id="params">
+      <div id="presets">
+        <button data-plan="10,20,10,8">Табата</button>
+        <button data-plan="5,45,15,6">Круговая</button>
+        <button data-plan="15,180,60,3">Бокс</button>
+      </div>
+      <label>Подготовка <small>сек</small><input id="prep" type="number" required min="0" max="600" value="10"></label>
+      <label>Работа <small>сек</small><input id="work" type="number" required min="1" max="3600" value="20"></label>
+      <label>Отдых <small>сек</small><input id="rest" type="number" required min="0" max="3600" value="10"></label>
+      <label>Круги<input id="rounds" type="number" required min="1" max="99" value="8"></label>
+    </fieldset>
+    <div class="line" id="sum">Время тренировки <strong id="total"></strong></div>
+    <p role="alert" id="error"></p>
+    <p class="hint">Чтобы изменить план после старта, нажмите ↻. После последнего круга отдых не учитывается.</p>
+  </section>
+</main>
+<footer><kbd>Пробел</kbd> старт или пауза <kbd>→</kbd> следующий этап</footer>
+</body>
+</html>

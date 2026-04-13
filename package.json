@@ -1,0 +1,12 @@
+{
+  "name": "shot-clock-studio",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Beka (https://github.com/thisisbeka)",
+  "description": "Интервальный таймер тренировок с кругами, паузами и полноэкранным режимом."
+}
